@@ -1,3 +1,4 @@
-body { margin: 0; background: #120a06; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
-#app { display: flex; flex-direction: column; gap: 8px; }
-canvas { border: 1px solid #3a2415; border-radius: 8px; }
+body { margin: 0; background: #120a06; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: monospace; }
+#app { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+canvas { border: 1px solid #3a2415; border-radius: 8px; background: #1a0f0a; touch-action: none; max-width: 96vw; height: auto; }
+#hud { color: #c98a4a; font-size: 12px; letter-spacing: 0.05em; }
