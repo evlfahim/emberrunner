@@ -84,9 +84,6 @@ export function update(state: GameState, dt: number, input: GameInput = {}): Gam
 
   const s: GameState = { ...state, level: state.level, heat: state.heat };
 
-  // Heat decay
-  s.heat = decay(s.heat, dt);
-
   // Difficulty ramp: speed grows with distance
   s.difficulty = 1 + s.distance / DIFFICULTY_RAMP_PX;
   s.speed = BASE_SPEED * s.difficulty;
@@ -125,6 +122,9 @@ export function update(state: GameState, dt: number, input: GameInput = {}): Gam
   } else {
     s.rerouteWait = 0;
   }
+
+  // Heat decay (after reroute handling so ignite/max-heat is visible)
+  s.heat = decay(s.heat, dt);
 
   // Advance
   s.distance += s.speed * dt;
