@@ -37,5 +37,5 @@ Core logic lives in src/core/ (pure TS: seeded PRNG, heat model, reroute rules, 
 - [x] 6. Build canvas UI: render path, embers, heat meter, score, daily seed badge; wire keyboard/touch input
 - [x] 7. Add URL seed sharing: read/write ?seed= in URL, persist best score in localStorage
 - [x] 8. Add reroute interaction: ember ignition prompts choice, forced reroute at max heat; integration test
-- [ ] 9. Add README: how to run (npm install && npm run dev), how to test, how to build, how to turn core into a plugin
+- [x] 9. Add README: how to run (npm install && npm run dev), how to test, how to build, how to turn core into a plugin
 - [ ] 10. Final check: npm run test && npm run build pass; verify daily seed changes across days
