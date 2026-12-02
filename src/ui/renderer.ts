@@ -11,6 +11,10 @@ export interface RenderOptions {
   playerX: number;
   /** Vertical center of the path */
   centerY: number;
+  /** Best score to display (optional) */
+  bestScore?: number;
+  /** Seed label to display (optional; defaults to today's date) */
+  seedLabel?: string;
 }
 
 const PLAYER_R = 12;
@@ -20,7 +24,7 @@ function segmentScreenX(segIndex: number, distance: number, playerX: number): nu
 }
 
 export function render(ctx: CanvasRenderingContext2D, state: GameState, opts: RenderOptions): void {
-  const { width, height, playerX, centerY } = opts;
+  const { width, height, playerX, centerY, bestScore, seedLabel } = opts;
   // Background
   const grad = ctx.createLinearGradient(0, 0, 0, height);
   grad.addColorStop(0, '#1c0f08');
@@ -165,9 +169,13 @@ export function render(ctx: CanvasRenderingContext2D, state: GameState, opts: Re
   ctx.fillStyle = '#c98a4a';
   ctx.fillText(`IGNITED ${state.ignited}  REROUTES ${state.reroutes}`, 16, 52);
   ctx.fillText(`DIST ${Math.floor(state.distance)}px  DIFF x${state.difficulty.toFixed(2)}`, 16, 70);
+  if (bestScore !== undefined) {
+    ctx.fillStyle = '#ffd27a';
+    ctx.fillText(`BEST ${Math.floor(bestScore)}`, 16, 88);
+  }
 
   // Daily seed badge
-  const badge = `SEED ${todayString()}`;
+  const badge = `SEED ${seedLabel ?? todayString()}`;
   ctx.font = 'bold 12px monospace';
   const bw = ctx.measureText(badge).width + 20;
   ctx.fillStyle = 'rgba(0,0,0,0.55)';
@@ -204,8 +212,13 @@ export function render(ctx: CanvasRenderingContext2D, state: GameState, opts: Re
     ctx.fillStyle = '#ffe0b0';
     ctx.font = '18px monospace';
     ctx.fillText(`Score ${Math.floor(state.score)}  ·  ${state.ignited} ignited  ·  ${state.reroutes} reroutes`, width / 2, height / 2 + 16);
+    if (bestScore !== undefined) {
+      ctx.fillStyle = '#ffd27a';
+      ctx.font = '16px monospace';
+      ctx.fillText(`Best ${Math.floor(bestScore)}`, width / 2, height / 2 + 40);
+    }
     ctx.fillStyle = '#c98a4a';
     ctx.font = '14px monospace';
-    ctx.fillText('Press ENTER to restart', width / 2, height / 2 + 48);
+    ctx.fillText('Press ENTER to restart', width / 2, height / 2 + 68);
   }
 }
