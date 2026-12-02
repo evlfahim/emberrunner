@@ -33,7 +33,7 @@ Core logic lives in src/core/ (pure TS: seeded PRNG, heat model, reroute rules, 
 - [x] 2. Write seeded PRNG (mulberry32) and daily-seed helper (YYYY-MM-DD -> uint32) with unit tests
 - [x] 3. Implement heat model: ignite() raises heat, decay over time, threshold triggers reroute state; unit tests
 - [x] 4. Implement path/level generator from seed: ignited segments, alternate reroute branches, obstacles; unit tests
-- [ ] 5. Implement game loop core: update(dt, input), score, difficulty ramp, game-over; unit tests
+- [x] 5. Implement game loop core: update(dt, input), score, difficulty ramp, game-over; unit tests
 - [ ] 6. Build canvas UI: render path, embers, heat meter, score, daily seed badge; wire keyboard/touch input
 - [ ] 7. Add URL seed sharing: read/write ?seed= in URL, persist best score in localStorage
 - [ ] 8. Add reroute interaction: ember ignition prompts choice, forced reroute at max heat; integration test

@@ -45,7 +45,8 @@ export function generateLevel(seed: number, count: number = DEFAULT_SEGMENT_COUN
   if (!Number.isInteger(count) || count < 1) {
     throw new Error(`count must be a positive integer: ${count}`);
   }
-  const rng = mulberry32(seed);
+  const raw = mulberry32(seed);
+  const rng = () => raw() / 0x100000000;
   const segments: Segment[] = [];
   for (let i = 0; i < count; i++) {
     const y = (rng() - 0.5) * 160; // -80..80
