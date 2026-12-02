@@ -39,3 +39,7 @@ Core logic lives in src/core/ (pure TS: seeded PRNG, heat model, reroute rules, 
 - [x] 8. Add reroute interaction: ember ignition prompts choice, forced reroute at max heat; integration test
 - [x] 9. Add README: how to run (npm install && npm run dev), how to test, how to build, how to turn core into a plugin
 - [x] 10. Final check: npm run test && npm run build pass; verify daily seed changes across days
+- [ ] 11. Fix README best-score key to match persistence.ts (emberrunner:best) or change code to emberrunner.bestScore.
+- [ ] 12. Rebalance game-over so obstacles/unignited segments do not end runs at ~242px; e.g. slow/push instead of instant death or clear nearby segments on ignite.
+- [ ] 13. Make createGame validate seed with a clear TypeError and document the exact createGame/update signature for plugin consumers.
+- [ ] 14. Replace the trivial smoke test with a real core-API smoke test (createGame -> update -> state) and verify daily seed changes across days.
