@@ -63,16 +63,23 @@ All game logic lives in `src/core/` — pure TypeScript with no DOM/canvas impor
 ```ts
 import { createGame, update, currentSegmentIndex, isGameOver, todaysSeed } from './src/core';
 
+// createGame(seed: number, opts?: GameOptions): GameState
+//   seed — uint32 integer (0..4294967295); throws TypeError otherwise
+//   opts — optional { segmentCount?: number; baseSpeed?: number; lives?: number }
 let game = createGame(todaysSeed());
 
-// each frame:
-update(game, dt, { ignite: pressed, reroute: 'main' });
+// update(state: GameState, dt: number, input?: GameInput): GameState
+//   dt — seconds (>= 0); input — { ignite?: boolean; reroute?: 'main' | 'branch' | null }
+//   Returns a NEW GameState (does not mutate the input).
+game = update(game, dt, { ignite: pressed, reroute: 'main' });
 
 // read state:
 game.score; game.heat.value; game.path; game.status;
 ```
 
-The UI (`src/ui/`) is a thin canvas renderer on top of this API (`createGame(seed)`, `update(dt, input)`, `state`). A host app can render its own UI from the same state, or wrap `createGame`/`update` in a small plugin interface.
+`GameState` exposes: `seed`, `level`, `heat` (`{ value, threshold, reroute, ... }`), `distance`, `speed`, `score`, `difficulty`, `path` (`'main' | 'branch'`), `rerouteWait`, `status` (`'running' | 'over'`), `ignited`, `reroutes`, `lives`, `invuln`, `stumble`.
+
+The UI (`src/ui/`) is a thin canvas renderer on top of this API. A host app can render its own UI from the same state, or wrap `createGame`/`update` in a small plugin interface.
 
 ## Project layout
 

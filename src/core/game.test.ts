@@ -121,3 +121,28 @@ describe('rebalance: lives, stumble, nearby clear', () => {
     expect(g2.level.segments[1].ignited).toBe(true);
   });
 });
+
+describe('createGame seed validation', () => {
+  it('throws TypeError for non-number seed', () => {
+    // @ts-expect-error runtime check
+    expect(() => createGame({ seed: 1 })).toThrow(TypeError);
+  });
+  it('throws TypeError for non-integer seed', () => {
+    expect(() => createGame(1.5)).toThrow(TypeError);
+  });
+  it('throws TypeError for out-of-range seed', () => {
+    expect(() => createGame(-1)).toThrow(TypeError);
+    expect(() => createGame(0x100000000)).toThrow(TypeError);
+  });
+  it('throws TypeError for NaN seed', () => {
+    expect(() => createGame(NaN)).toThrow(TypeError);
+  });
+  it('throws TypeError for non-object opts', () => {
+    // @ts-expect-error runtime check
+    expect(() => createGame(1, 42)).toThrow(TypeError);
+  });
+  it('accepts boundary seeds 0 and 0xffffffff', () => {
+    expect(createGame(0).seed).toBe(0);
+    expect(createGame(0xffffffff).seed).toBe(0xffffffff);
+  });
+});

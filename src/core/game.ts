@@ -60,6 +60,16 @@ export interface GameOptions {
 }
 
 export function createGame(seed: number, opts: GameOptions = {}): GameState {
+  if (typeof seed !== 'number' || Number.isNaN(seed) || !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) {
+    const shown = seed === null ? 'null' : typeof seed === 'object' ? JSON.stringify(seed) : String(seed);
+    throw new TypeError(
+      `createGame: seed must be a uint32 integer (0..4294967295), got ${shown} (${typeof seed}). ` +
+      `Pass a number, e.g. createGame(todaysSeed()) or createGame(12345).`
+    );
+  }
+  if (opts === null || typeof opts !== 'object' || Array.isArray(opts)) {
+    throw new TypeError(`createGame: opts must be an object, got ${String(opts)}`);
+  }
   const level = generateLevel(seed, opts.segmentCount ?? 40);
   return {
     seed,
