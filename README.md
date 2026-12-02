@@ -1,6 +1,21 @@
 # EmberRunner
 
-A browser-based runner where embers ignite trails, heat pressure forces rerouting, and a daily seed keeps every run fresh.
+A browser-based endless runner where embers ignite trails, heat pressure forces rerouting, and a daily seed keeps every run fresh.
+
+![EmberRunner gameplay](docs/screenshots/gameplay.png)
+
+## Why EmberRunner?
+
+EmberRunner is a game, not a runner tool: it combines a playable loop with a deterministic daily seed, heat-pressure mechanics, and a clean plugin-ready core.
+
+| Alternative | What it is | What it lacks vs EmberRunner |
+| --- | --- | --- |
+| [PerfMonkeyCo/browser-perf-runner](https://github.com/PerfMonkeyCo/browser-perf-runner) | PR-triggered perf runs | No gameplay, no heat mechanic |
+| [browserstack/browserstack-runner](https://github.com/browserstack/browserstack-runner) | CLI-only browser testing | No local-first heat-pressure loop |
+| [jakobhellermann/wasm-server-runner](https://github.com/jakobhellermann/wasm-server-runner) | `cargo run` for browser | No game/runner loop |
+| [gemini-testing/testplane](https://github.com/gemini-testing/testplane) | Heavy mocha/wdio stack | No daily-seed replayability |
+| [lukeed/uvu](https://github.com/lukeed/uvu) | Fast test runner | No visual runner experience |
+| [karma-runner/karma-browserstack-launcher](https://github.com/karma-runner/karma-browserstack-launcher) | Launcher only | No game loop |
 
 ## Features
 
@@ -13,7 +28,7 @@ A browser-based runner where embers ignite trails, heat pressure forces reroutin
 - Core game logic in a framework-agnostic module (`src/core/`) so it can be wrapped as a plugin
 - Unit tests for seed/PRNG, heat, reroute, level, game loop, persistence and renderer via Vitest
 
-## How to run
+## Install & run
 
 ```bash
 npm install
@@ -22,7 +37,7 @@ npm run dev
 
 Then open the printed local URL (default http://localhost:5173).
 
-## How to test
+## Tests
 
 ```bash
 npm test
@@ -30,7 +45,7 @@ npm test
 
 Runs the full Vitest suite (unit + integration tests).
 
-## How to build
+## Build
 
 ```bash
 npm run build
@@ -56,7 +71,7 @@ Type-checks (`tsc --noEmit`) and produces a static bundle in `dist/`. Preview wi
 
 The level is generated from a 32-bit seed. By default the seed is derived from today's calendar date (`YYYY-MM-DD`), so every day is a fresh, deterministic run. Share a run by appending `?seed=<number>` to the URL — the seed is read from the URL on load and written back via `history.replace`. Best score is persisted in `localStorage` under `emberrunner:best`.
 
-## Turning the core into a plugin
+## Plugin usage
 
 All game logic lives in `src/core/` — pure TypeScript with no DOM/canvas imports. To reuse it in a host app or browser extension, import the core module and drive it yourself:
 
