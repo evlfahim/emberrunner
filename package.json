@@ -1,0 +1,18 @@
+{
+  "name": "emberrunner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-based runner where embers ignite trails, heat pressure forces rerouting, and a daily seed keeps every run fresh.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

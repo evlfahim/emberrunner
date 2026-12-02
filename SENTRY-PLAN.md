@@ -29,7 +29,7 @@ TypeScript + Vite + Vitest (plain web, no paid services)
 Core logic lives in src/core/ (pure TS: seeded PRNG, heat model, reroute rules, level gen) with no DOM/canvas imports; the canvas UI in src/ui/ consumes it. Wrap as a plugin by importing the core module and rendering your own UI, or expose a small API (createGame(seed), step(input), state) that a host app or browser extension can call.
 
 ## Steps
-- [ ] 1. Scaffold project: npm init, install vite, typescript, vitest; add index.html, src/main.ts, src/core/, src/ui/
+- [x] 1. Scaffold project: npm init, install vite, typescript, vitest; add index.html, src/main.ts, src/core/, src/ui/
 - [ ] 2. Write seeded PRNG (mulberry32) and daily-seed helper (YYYY-MM-DD -> uint32) with unit tests
 - [ ] 3. Implement heat model: ignite() raises heat, decay over time, threshold triggers reroute state; unit tests
 - [ ] 4. Implement path/level generator from seed: ignited segments, alternate reroute branches, obstacles; unit tests
