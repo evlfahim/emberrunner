@@ -42,4 +42,4 @@ Core logic lives in src/core/ (pure TS: seeded PRNG, heat model, reroute rules, 
 - [x] 11. Fix README best-score key to match persistence.ts (emberrunner:best) or change code to emberrunner.bestScore.
 - [x] 12. Rebalance game-over so obstacles/unignited segments do not end runs at ~242px; e.g. slow/push instead of instant death or clear nearby segments on ignite.
 - [x] 13. Make createGame validate seed with a clear TypeError and document the exact createGame/update signature for plugin consumers.
-- [ ] 14. Replace the trivial smoke test with a real core-API smoke test (createGame -> update -> state) and verify daily seed changes across days.
+- [x] 14. Replace the trivial smoke test with a real core-API smoke test (createGame -> update -> state) and verify daily seed changes across days.
