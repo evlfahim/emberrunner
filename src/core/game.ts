@@ -33,6 +33,12 @@ export interface GameState {
   ignited: number;
   /** Total reroutes performed */
   reroutes: number;
+  /** Remaining lives (obstacle hits cost one) */
+  lives: number;
+  /** Seconds of invulnerability remaining after a hit */
+  invuln: number;
+  /** Seconds of stumble (slowed) remaining after a hit */
+  stumble: number;
 }
 
 export const BASE_SPEED = 140; // px/s
@@ -42,10 +48,15 @@ export const DIFFICULTY_RAMP_PX = 6000; // distance per +1 difficulty
 export const REROUTE_GRACE = 1.2; // seconds before forced reroute
 export const FORCED_VENT_HEAT = 0.55; // heat fraction after forced reroute
 export const SEGMENT_SPACING = 120;
+export const START_LIVES = 3;
+export const INVULN_SECONDS = 1.2;
+export const STUMBLE_SECONDS = 0.7;
+export const STUMBLE_SPEED_FACTOR = 0.45;
 
 export interface GameOptions {
   segmentCount?: number;
   baseSpeed?: number;
+  lives?: number;
 }
 
 export function createGame(seed: number, opts: GameOptions = {}): GameState {
@@ -63,6 +74,9 @@ export function createGame(seed: number, opts: GameOptions = {}): GameState {
     status: 'running',
     ignited: 0,
     reroutes: 0,
+    lives: opts.lives ?? START_LIVES,
+    invuln: 0,
+    stumble: 0,
   };
 }
 
@@ -86,17 +100,30 @@ export function update(state: GameState, dt: number, input: GameInput = {}): Gam
 
   // Difficulty ramp: speed grows with distance
   s.difficulty = 1 + s.distance / DIFFICULTY_RAMP_PX;
-  s.speed = BASE_SPEED * s.difficulty;
+  const stumbleFactor = s.stumble > 0 ? STUMBLE_SPEED_FACTOR : 1;
+  s.speed = BASE_SPEED * s.difficulty * stumbleFactor;
 
-  // Ignite current segment
+  // Ignite current segment (and the next one as a nearby clear)
   if (input.ignite) {
     const idx = currentSegmentIndex(s);
-    const seg = s.level.segments[idx];
+    let level = s.level;
+    let newly = 0;
+    const seg = level.segments[idx];
     if (seg && !seg.ignited) {
-      s.level = igniteSegment(s.level, idx);
+      level = igniteSegment(level, idx);
+      newly += 1;
+    }
+    const nextIdx = idx + 1;
+    const next = level.segments[nextIdx];
+    if (next && !next.ignited) {
+      level = igniteSegment(level, nextIdx);
+      newly += 1;
+    }
+    if (newly > 0) {
+      s.level = level;
       s.heat = ignite(s.heat);
       s.score += IGNITE_SCORE;
-      s.ignited += 1;
+      s.ignited += newly;
     }
   }
 
@@ -126,16 +153,27 @@ export function update(state: GameState, dt: number, input: GameInput = {}): Gam
   // Heat decay (after reroute handling so ignite/max-heat is visible)
   s.heat = decay(s.heat, dt);
 
+  // Timers
+  s.invuln = Math.max(0, s.invuln - dt);
+  s.stumble = Math.max(0, s.stumble - dt);
+
   // Advance
   s.distance += s.speed * dt;
   s.score += s.speed * dt * SCORE_PER_PX;
 
   // Collision: obstacle on current path of current segment
   const obstacles = obstaclesFor(s);
-  if (obstacles.length > 0) {
+  if (obstacles.length > 0 && s.invuln <= 0) {
     const seg = s.level.segments[currentSegmentIndex(s)];
     if (seg && !seg.ignited) {
-      s.status = 'over';
+      // Stumble: lose a life, burn through the segment, brief invulnerability
+      s.lives -= 1;
+      s.invuln = INVULN_SECONDS;
+      s.stumble = STUMBLE_SECONDS;
+      s.level = igniteSegment(s.level, currentSegmentIndex(s));
+      if (s.lives <= 0) {
+        s.status = 'over';
+      }
     }
   }
 

@@ -167,7 +167,7 @@ export function render(ctx: CanvasRenderingContext2D, state: GameState, opts: Re
   ctx.fillText(`SCORE ${Math.floor(state.score)}`, 16, 32);
   ctx.font = '12px monospace';
   ctx.fillStyle = '#c98a4a';
-  ctx.fillText(`IGNITED ${state.ignited}  REROUTES ${state.reroutes}`, 16, 52);
+  ctx.fillText(`IGNITED ${state.ignited}  REROUTES ${state.reroutes}  LIVES ${state.lives}`, 16, 52);
   ctx.fillText(`DIST ${Math.floor(state.distance)}px  DIFF x${state.difficulty.toFixed(2)}`, 16, 70);
   if (bestScore !== undefined) {
     ctx.fillStyle = '#ffd27a';
@@ -212,6 +212,9 @@ export function render(ctx: CanvasRenderingContext2D, state: GameState, opts: Re
     ctx.fillStyle = '#ffe0b0';
     ctx.font = '18px monospace';
     ctx.fillText(`Score ${Math.floor(state.score)}  ·  ${state.ignited} ignited  ·  ${state.reroutes} reroutes`, width / 2, height / 2 + 16);
+    ctx.fillStyle = '#c98a4a';
+    ctx.font = '14px monospace';
+    ctx.fillText(`Distance ${Math.floor(state.distance)}px`, width / 2, height / 2 + 38);
     if (bestScore !== undefined) {
       ctx.fillStyle = '#ffd27a';
       ctx.font = '16px monospace';

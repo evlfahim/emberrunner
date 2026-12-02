@@ -38,6 +38,13 @@ npm run build
 
 Type-checks (`tsc --noEmit`) and produces a static bundle in `dist/`. Preview with `npm run preview`.
 
+## Game rules
+
+- Igniting the current segment burns obstacles and raises heat. Ignite also clears the next segment as a nearby rescue.
+- Obstacles on an unignited segment cost a life (3 lives) and trigger a brief stumble (slowed speed + invulnerability) instead of instant game over.
+- Heat decays over time; crossing the threshold triggers a reroute prompt. At max heat, a forced reroute vents heat after a grace period.
+- Score grows with distance and ignitions; difficulty ramps with distance.
+
 ## Controls
 
 - **Space / ↑ / Enter** — ignite the current segment

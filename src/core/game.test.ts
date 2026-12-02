@@ -31,7 +31,7 @@ describe('update', () => {
   it('ignites current segment and raises heat + score', () => {
     const g = createGame(5);
     const g2 = update(g, 0.1, { ignite: true });
-    expect(g2.ignited).toBe(1);
+    expect(g2.ignited).toBeGreaterThanOrEqual(1);
     expect(g2.heat.value).toBeGreaterThan(0);
     expect(g2.score).toBeGreaterThanOrEqual(IGNITE_SCORE);
   });
@@ -40,7 +40,7 @@ describe('update', () => {
     const g = createGame(5);
     const g2 = update(g, 0.1, { ignite: true });
     const g3 = update(g2, 0.01, { ignite: true });
-    expect(g3.ignited).toBe(1);
+    expect(g3.ignited).toBe(g2.ignited);
   });
 
   it('ramps difficulty with distance', () => {
@@ -82,5 +82,42 @@ describe('currentSegmentIndex', () => {
     expect(currentSegmentIndex(g)).toBe(0);
     const g2 = { ...g, distance: 250 };
     expect(currentSegmentIndex(g2)).toBe(2);
+  });
+});
+
+describe('rebalance: lives, stumble, nearby clear', () => {
+  it('obstacle hit costs a life and stumbles instead of ending the run', () => {
+    let g = createGame(1);
+    // force an unignited segment with obstacles
+    g = { ...g, level: { ...g.level, segments: g.level.segments.map((s, i) => i === 0 ? { ...s, ignited: false, obstacles: [{ t: 0.5, dy: 0, r: 8 }] } : s) } };
+    const g2 = update(g, 0.05);
+    expect(g2.lives).toBe(g.lives - 1);
+    expect(g2.status).toBe('running');
+    expect(g2.stumble).toBeGreaterThan(0);
+  });
+
+  it('game over only after lives run out', () => {
+    let g = createGame(1, { lives: 1 });
+    g = { ...g, level: { ...g.level, segments: g.level.segments.map((s, i) => i === 0 ? { ...s, ignited: false, obstacles: [{ t: 0.5, dy: 0, r: 8 }] } : s) } };
+    const g2 = update(g, 0.05);
+    expect(g2.lives).toBe(0);
+    expect(g2.status).toBe('over');
+  });
+
+  it('invulnerability prevents immediate re-hit', () => {
+    let g = createGame(1);
+    g = { ...g, level: { ...g.level, segments: g.level.segments.map((s, i) => i === 0 ? { ...s, ignited: false, obstacles: [{ t: 0.5, dy: 0, r: 8 }] } : s) } };
+    const g2 = update(g, 0.05);
+    const livesAfter = g2.lives;
+    const g3 = update(g2, 0.01);
+    expect(g3.lives).toBe(livesAfter);
+  });
+
+  it('ignite clears the next segment too', () => {
+    let g = createGame(5);
+    g = { ...g, level: { ...g.level, segments: g.level.segments.map((s) => ({ ...s, ignited: false })) } };
+    const g2 = update(g, 0.05, { ignite: true });
+    expect(g2.level.segments[0].ignited).toBe(true);
+    expect(g2.level.segments[1].ignited).toBe(true);
   });
 });

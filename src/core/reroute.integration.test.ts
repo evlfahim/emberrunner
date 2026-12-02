@@ -59,6 +59,6 @@ describe('reroute interaction (integration)', () => {
     let g = createGame(5);
     g = update(g, 0.1, { ignite: true });
     expect(g.heat.value).toBeGreaterThan(0);
-    expect(g.ignited).toBe(1);
+    expect(g.ignited).toBeGreaterThanOrEqual(1);
   });
 });
