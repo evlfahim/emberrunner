@@ -30,7 +30,7 @@ Core logic lives in src/core/ (pure TS: seeded PRNG, heat model, reroute rules, 
 
 ## Steps
 - [x] 1. Scaffold project: npm init, install vite, typescript, vitest; add index.html, src/main.ts, src/core/, src/ui/
-- [ ] 2. Write seeded PRNG (mulberry32) and daily-seed helper (YYYY-MM-DD -> uint32) with unit tests
+- [x] 2. Write seeded PRNG (mulberry32) and daily-seed helper (YYYY-MM-DD -> uint32) with unit tests
 - [ ] 3. Implement heat model: ignite() raises heat, decay over time, threshold triggers reroute state; unit tests
 - [ ] 4. Implement path/level generator from seed: ignited segments, alternate reroute branches, obstacles; unit tests
 - [ ] 5. Implement game loop core: update(dt, input), score, difficulty ramp, game-over; unit tests
