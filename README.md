@@ -47,7 +47,7 @@ Type-checks (`tsc --noEmit`) and produces a static bundle in `dist/`. Preview wi
 
 ## Daily seed & sharing
 
-The level is generated from a 32-bit seed. By default the seed is derived from today's calendar date (`YYYY-MM-DD`), so every day is a fresh, deterministic run. Share a run by appending `?seed=<number>` to the URL — the seed is read from the URL on load and written back via `history.replace`. Best score is persisted in `localStorage` under `emberrunner.bestScore`.
+The level is generated from a 32-bit seed. By default the seed is derived from today's calendar date (`YYYY-MM-DD`), so every day is a fresh, deterministic run. Share a run by appending `?seed=<number>` to the URL — the seed is read from the URL on load and written back via `history.replace`. Best score is persisted in `localStorage` under `emberrunner:best`.
 
 ## Turning the core into a plugin
 
